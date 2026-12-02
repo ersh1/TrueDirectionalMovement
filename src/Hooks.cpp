@@ -774,8 +774,12 @@ namespace Hooks
 		if (DirectionalMovementHandler::GetSingleton()->GetFreeCameraEnabled()) {
 			auto playerCharacter = RE::PlayerCharacter::GetSingleton();
 
-			RE::Actor* horse = nullptr;
-			horse = static_cast<RE::Actor*>(a_this->horseRefHandle.get().get());
+			const auto horseRef = a_this->horseRefHandle.get();
+			if (!horseRef) {
+				logger::warn("Horse camera entered without a valid mount; keeping vanilla camera state");
+				return;
+			}
+			auto* horse = static_cast<RE::Actor*>(horseRef.get());
 
 			if (savedCamera.rotationType != SaveCamera::RotationType::kNone) {
 				auto rotationType = savedCamera.rotationType;
@@ -886,8 +890,12 @@ namespace Hooks
 		if (DirectionalMovementHandler::GetSingleton()->GetFreeCameraEnabled()) {
 			auto playerCharacter = RE::PlayerCharacter::GetSingleton();
 
-			RE::Actor* dragon = nullptr;
-			dragon = static_cast<RE::Actor*>(a_this->dragonHandle.get().get());
+			const auto dragonRef = a_this->dragonHandle.get();
+			if (!dragonRef) {
+				logger::warn("Dragon camera entered without a valid mount; keeping vanilla camera state");
+				return;
+			}
+			auto* dragon = static_cast<RE::Actor*>(dragonRef.get());
 
 			if (savedCamera.rotationType != SaveCamera::RotationType::kNone) {
 				auto rotationType = savedCamera.rotationType;
